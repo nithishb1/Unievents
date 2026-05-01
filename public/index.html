@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Splash Screen - UniEvent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1337ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "tagline": ["Poppins", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior: none;
+        }
+        .ios-safe-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .geometric-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .mesh-gradient {
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(255,255,255,0.05), transparent 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display overflow-hidden">
+<!-- Splash Screen Wrapper -->
+<div class="relative min-h-screen w-full flex flex-col items-center justify-between bg-primary overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute inset-0 geometric-pattern opacity-40"></div>
+<div class="absolute inset-0 mesh-gradient"></div>
+<!-- Decorative Geometric Shapes -->
+<div class="absolute -top-16 -right-16 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+<div class="absolute top-1/4 -left-20 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
+<div class="absolute bottom-1/4 right-0 w-32 h-32 bg-primary/40 border border-white/10 rounded-xl rotate-12"></div>
+<!-- Top Spacer for iOS Status Bar -->
+<div class="ios-safe-top h-12 w-full"></div>
+<!-- Main Content Center -->
+<div class="relative flex-1 flex flex-col items-center justify-center px-8 text-center">
+<!-- Stylized Academic Logo Container -->
+<div class="mb-8 p-6 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 shadow-2xl">
+<div class="w-24 h-24 flex items-center justify-center bg-white rounded-2xl shadow-inner">
+<span class="material-icons text-primary text-6xl">school</span>
+</div>
+</div>
+<!-- App Brand Name -->
+<h1 class="text-white text-4xl font-bold tracking-tight mb-2">
+                UniEvent
+            </h1>
+<!-- Tagline in Poppins -->
+<p class="font-tagline text-white/80 text-lg font-light tracking-wide">
+                Discover. Learn. Grow.
+            </p>
+<!-- Loading Indicator Container -->
+<div class="mt-16 flex flex-col items-center gap-4">
+<div class="flex gap-1.5">
+<div class="w-2 h-2 bg-white/40 rounded-full"></div>
+<div class="w-2 h-2 bg-white rounded-full"></div>
+<div class="w-2 h-2 bg-white/40 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Footer / Credits -->
+<div class="ios-safe-bottom mb-12 relative flex flex-col items-center gap-6">
+<div class="text-white/40 text-xs font-medium tracking-widest uppercase">
+                Academic Excellence Portal
+            </div>
+<!-- Subtle Image Illustration at bottom -->
+<div class="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full w-1/3 bg-white rounded-full"></div>
+</div>
+</div>
+<!-- Hidden Alt Image Meta -->
+<img alt="Background" class="hidden" data-alt="Abstract deep blue academic background pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvCuQkX7jJVbtykm25law_ETYbjZ4VqONuTEVg2BwpeRh59xQvfwlbwaFcjw7-1avBlEYyWS28avB7M4Dm7uvx9PZxEMAVIStlm7JjmQ-_H8xRowWSp-uJPs7rtfmwL5NzpGWkB97ilj8T43c-p6zVxlS7mixwAf5Pw3YCSR7ENsfRekGS2nV_NR0uNEt3gwlixpPtFBupfGGk71d2CS8WqU3egYQKSWt9le-T5zXW_glZKHAGKigM-7Q81H-UfmCU3eIzOh-35Jhp"/>
+</div>
+<!-- Screen Interaction Overlay (Visual only) -->
+<div class="fixed inset-0 pointer-events-none border-[12px] border-black/5 rounded-[3rem] z-50"></div>
+
+<script>
+    // Simple redirect after 2 seconds
+    setTimeout(() => {
+        window.location.href = 'onboarding.html';
+    }, 2000);
+</script>
+</body></html>

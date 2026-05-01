@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Event Calendar</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1337ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                },
+            },
+        }
+    </script>
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+
+    <script src="js/api.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/navbar.js"></script>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold">Your Schedule</h1>
+            <div class="flex gap-2">
+                <button
+                    class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">Day</button>
+                <button class="px-4 py-2 bg-primary text-white rounded-lg shadow-sm">Month</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Calendar Grid -->
+            <div
+                class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+                <!-- Simple Calendar Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold" id="current-month-year">...</h2>
+                    <div class="flex gap-2">
+                        <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full"
+                            onclick="changeMonth(-1)"><span class="material-icons-round">chevron_left</span></button>
+                        <button class="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full"
+                            onclick="changeMonth(1)"><span class="material-icons-round">chevron_right</span></button>
+                    </div>
+                </div>
+
+                <!-- Days Header -->
+                <div class="grid grid-cols-7 text-center mb-2">
+                    <span class="text-xs font-bold text-slate-400">Sun</span>
+                    <span class="text-xs font-bold text-slate-400">Mon</span>
+                    <span class="text-xs font-bold text-slate-400">Tue</span>
+                    <span class="text-xs font-bold text-slate-400">Wed</span>
+                    <span class="text-xs font-bold text-slate-400">Thu</span>
+                    <span class="text-xs font-bold text-slate-400">Fri</span>
+                    <span class="text-xs font-bold text-slate-400">Sat</span>
+                </div>
+
+                <!-- Days Grid -->
+                <div class="grid grid-cols-7 gap-1" id="calendar-days">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Upcoming List Side Panel -->
+            <div
+                class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 h-fit">
+                <h3 class="text-lg font-bold mb-4">Upcoming This Month</h3>
+                <div class="space-y-4" id="calendar-upcoming">
+                    <p class="text-slate-400 text-sm">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/events.js"></script> <!-- Will verify this has calendar logic -->
+</body>
+
+</html>

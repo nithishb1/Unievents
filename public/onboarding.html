@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>Onboarding - Discover</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1337ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        .ios-status-bar {
+            height: env(safe-area-inset-top, 44px);
+        }
+
+        .ios-bottom-bar {
+            height: env(safe-area-inset-bottom, 34px);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+    <!-- Status Bar Spacer (iOS) -->
+    <div class="ios-status-bar w-full"></div>
+    <!-- Top Navigation -->
+    <header class="flex justify-end items-center px-6 py-4">
+        <button onclick="window.location.href='login.html'"
+            class="text-primary font-semibold text-base px-2 py-1 active:opacity-60 transition-opacity">
+            Skip
+        </button>
+    </header>
+    <!-- Main Content Container -->
+    <main class="flex-1 flex flex-col items-center justify-center px-8 text-center">
+        <!-- Illustration Section -->
+        <div class="w-full max-w-sm aspect-square mb-12 relative flex items-center justify-center">
+            <div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl"></div>
+            <img alt="Students networking" class="relative z-10 w-full h-full object-contain rounded-xl"
+                data-alt="Illustration of diverse university students networking and talking"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfr7gMXWleGvrXFYBnzIzSsv_R6yZp8RWpj5XPBZpLL-VNqiotpNLAadxqBrQt95EXwXbdO4fC2gluY3f0sQCkEsqfzBRkBOKUuxdREqIwoX359VYWbfUqdqBE-Hiig2mrdRJwmL8ekOHxKJVxRloGPsIrjUYUpIMG0AKiqCpCxhq-soo0jI4TK-6azK4ZY-GMCmVIlAWSF3epCMwnrRzc1OUSq-koR7RZ2IOPv6A9WlJo81q08Ou3DhY6REqCa9ZGrXlLR9QXtipk" />
+            <!-- Decorative Elements mimicking UI snippets -->
+            <div
+                class="absolute -bottom-4 -right-2 z-20 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-xl flex items-center gap-3 border border-slate-100 dark:border-slate-700">
+                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                    <span class="material-icons text-primary text-sm">event</span>
+                </div>
+                <div class="text-left">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider leading-none">Next Event</p>
+                    <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">Tech Talk: AI</p>
+                </div>
+            </div>
+        </div>
+        <!-- Text Content -->
+        <div class="space-y-4 max-w-xs">
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Discover Nearby Events
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 text-base leading-relaxed">
+                Find workshops, seminars, and tech talks happening on your campus.
+            </p>
+        </div>
+    </main>
+    <!-- Footer / Actions Section -->
+    <footer class="px-6 pb-8 pt-4 flex flex-col items-center gap-8">
+        <div class="w-full max-w-sm flex flex-col gap-4">
+            <button onclick="window.location.href='login.html?role=student'"
+                class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-semibold py-4 rounded-xl shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-lg flex items-center justify-between px-6 group">
+                <span class="flex items-center gap-3">
+                    <span class="material-icons text-primary bg-primary/10 p-2 rounded-full">school</span>
+                    Student Login
+                </span>
+                <span
+                    class="material-icons text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+            </button>
+
+            <button onclick="window.location.href='login.html?role=admin'"
+                class="w-full bg-primary text-white font-semibold py-4 rounded-xl shadow-lg shadow-primary/25 active:scale-[0.98] active:brightness-95 transition-all text-lg flex items-center justify-between px-6 group">
+                <span class="flex items-center gap-3">
+                    <span class="material-icons text-white bg-white/20 p-2 rounded-full">admin_panel_settings</span>
+                    Admin Login
+                </span>
+                <span class="material-icons text-white/50 group-hover:text-white transition-colors">chevron_right</span>
+            </button>
+        </div>
+        <!-- Bottom Safe Area Spacer -->
+        <div class="ios-bottom-bar"></div>
+    </footer>
+    <!-- Background Decoration -->
+    <div
+        class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[100px] pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-primary/10 rounded-full blur-[80px] pointer-events-none">
+    </div>
+</body>
+
+</html>

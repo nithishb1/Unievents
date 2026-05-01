@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "69b8249450b51e6e77c62e9f",
+    "title": "AI Workshop",
+    "description": "Hands-on workshop on Machine Learning and AI tools.",
+    "category": "Workshop",
+    "domain": [
+      "Artificial Intelligence"
+    ],
+    "date": "2026-03-11T00:00:00.000Z",
+    "startTime": "11:00",
+    "endTime": "12:00",
+    "mode": "Online",
+    "venue": "bachupally",
+    "meetingLink": "bachupally",
+    "organizerName": "nithisb",
+    "organizerEmail": "nithishbnithishb912@gmail.com",
+    "organizerContact": "9908284262",
+    "bannerImage": "https://example.com/ai-workshop-banner.jpg",
+    "tags": [],
+    "featured": false,
+    "status": "Upcoming",
+    "createdBy": "69b8235950b51e6e77c62e62",
+    "registrationsCount": 1,
+    "viewsCount": 4,
+    "createdAt": "2026-03-16T15:41:08.792Z",
+    "__v": 0
+  }
+]

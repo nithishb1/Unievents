@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>UniEvent - Discover Campus Events</title>
+    <meta name="description" content="Discover workshops, seminars, hackathons and campus events happening near you. Find and register for academic events." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1337ec",
+                        "teal-accent": "#0d9488",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body { -webkit-tap-highlight-color: transparent; }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <!-- Navbar injected by navbar.js -->
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 min-h-screen">
+
+        <!-- Location Banner -->
+        <div id="location-banner"></div>
+
+        <!-- Hero / Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">Discover Campus Events</h1>
+            <p class="mt-2 text-lg text-gray-500 dark:text-gray-400">Find workshops, seminars, and club activities happening near you.</p>
+        </div>
+
+        <!-- Categories -->
+        <section class="mb-10">
+            <div class="flex flex-wrap gap-2" id="category-chips">
+                <button class="category-chip active px-5 py-2.5 bg-primary text-white rounded-full text-sm font-medium shadow-md shadow-primary/20 hover:bg-primary/90 transition-all" onclick="filterCategory('All')">All Events</button>
+                <button class="category-chip px-5 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary/30 transition-all" onclick="filterCategory('Workshop')">Workshops</button>
+                <button class="category-chip px-5 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary/30 transition-all" onclick="filterCategory('Seminar')">Seminars</button>
+                <button class="category-chip px-5 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary/30 transition-all" onclick="filterCategory('Hackathon')">Hackathons</button>
+                <button class="category-chip px-5 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary/30 transition-all" onclick="filterCategory('Tech Talk')">Tech Talks</button>
+                <button class="category-chip px-5 py-2.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary/30 transition-all" onclick="filterCategory('Conference')">Conferences</button>
+            </div>
+        </section>
+
+        <!-- Recommended Events (Featured Grid) -->
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Recommended for You</h2>
+                <button class="text-primary font-semibold hover:text-indigo-700 text-sm transition-colors" onclick="window.location.href='explore.html'">View All →</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="recommended-events">
+                <!-- Skeleton loading -->
+            </div>
+        </section>
+
+        <!-- Upcoming Events (List) -->
+        <section>
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold">Upcoming Events</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="upcoming-events">
+                <!-- Skeleton loading -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
